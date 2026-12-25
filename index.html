@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-commerce CSV Cleanup &amp; Validation — Sample Portfolio</title>
+<meta name="description" content="I clean and validate e-commerce product CSV files before import: duplicate SKUs, mixed price formats, bad stock values — flagged, never guessed.">
+<style>
+  :root{--ink:#17202a;--muted:#5b6b7a;--line:#e3e9ee;--accent:#0f766e;--accent-soft:#e6f4f1;--warn:#b45309;--warn-soft:#fdf3e3;--bg:#fbfcfd}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 20px 64px}
+  .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px}
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:16px 0 12px}
+  .lede{font-size:18px;color:var(--muted);margin:0 0 28px}
+  h2{font-size:22px;margin:44px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:15px}
+  .price{font-size:30px;font-weight:700}.price small{font-size:14px;color:var(--muted);font-weight:400}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)} th{background:#f4f7f9}
+  .scroll{overflow-x:auto;border-radius:12px}
+  .ready{color:var(--accent);font-weight:600}.review{color:var(--warn);font-weight:600}
+  .note{background:var(--warn-soft);border:1px solid #f3ddba;border-radius:12px;padding:14px 18px;font-size:15px}
+  ul{padding-left:20px} li{margin:6px 0}
+  .cta{background:var(--accent);color:#fff;border-radius:16px;padding:28px;margin-top:44px}
+  .cta h2{margin-top:0;color:#fff}.cta p{margin:0 0 16px;opacity:.92}
+  .btn{display:inline-block;background:#fff;color:var(--accent);font-weight:700;text-decoration:none;padding:11px 22px;border-radius:10px;margin-right:10px}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+  footer{margin-top:40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">E-commerce product data · Excel / CSV / Google Sheets</span>
+  <h1>Messy product file? I clean and validate it before you import.</h1>
+  <p class="lede">Duplicate SKUs, prices in three formats, stock written as “in stock” or “1000+” — importing that as-is creates duplicate listings and wrong stock counts. I turn it into one clean, import-ready master sheet, with every problem flagged and every change logged.</p>
+
+  <h2>What you receive</h2>
+  <div class="grid">
+    <div class="card"><h3>Cleaned master sheet</h3><p>Every row marked <span class="ready">Ready</span> or <span class="review">Needs review</span>, in import-ready format.</p></div>
+    <div class="card"><h3>Issues list</h3><p>Each problem with severity and the exact decision I need from you — nothing silently guessed.</p></div>
+    <div class="card"><h3>Change log</h3><p>Every edit traceable to a rule, fully auditable.</p></div>
+    <div class="card"><h3>Summary</h3><p>Row counts and issue counts at a glance.</p></div>
+  </div>
+
+  <h2>Sample — before &amp; after</h2>
+  <p class="note">Fictional sample data, created to show exactly what you receive. No real client data. In the full sample: 25 rows cleaned, 14 issues flagged, 17 rows ready and 8 held for review.</p>
+  <div class="scroll"><table>
+    <tr><th>SKU</th><th>Before</th><th>After</th><th>Status</th></tr>
+    <tr><td>ABC-001</td><td>Price “$12.99”, stock “in stock”, weight 500g</td><td>12.99 · stock flagged · 0.50 kg</td><td class="review">Needs review</td></tr>
+    <tr><td>ABC-002</td><td>Price “12,99”, category “Shoes / shoes / SHOES”</td><td>12.99 · category unified</td><td class="ready">Ready</td></tr>
+    <tr><td>ABC-003</td><td>Same SKU twice, two different prices</td><td>Held for your decision — never guessed</td><td class="review">Needs review</td></tr>
+    <tr><td>ABC-004</td><td>Exact duplicate row</td><td>Duplicate removed, logged</td><td class="ready">Ready</td></tr>
+  </table></div>
+  <p><a href="sample-portfolio.xlsx">Download the full sample workbook (.xlsx)</a> — raw data, cleaned master, issues list, change log and summary.</p>
+
+  <h2>Packages</h2>
+  <div class="grid">
+    <div class="card"><h3>Basic — Cleanup</h3><div class="price">$35</div><p>1 file, up to 500 rows. Dedupe, standardize formats, flag obvious errors. 2-day delivery.</p></div>
+    <div class="card"><h3>Standard — Cleanup + Validation</h3><div class="price">$85</div><p>1 file, up to 2,000 rows. Full pre-import validation with Ready / Needs review flags. 3-day delivery.</p></div>
+    <div class="card"><h3>Premium — Reconciliation</h3><div class="price">$180</div><p>Up to 3 files, 5,000 rows total. Cross-file SKU matching and stock/price difference report. 5-day delivery.</p></div>
+  </div>
+
+  <h2>My rules on every job</h2>
+  <ul>
+    <li>Ambiguous prices and stock are flagged, never guessed.</li>
+    <li>Duplicates are auto-removed only when rows are fully identical.</li>
+    <li>I work on files you provide — I never need your store password or main login.</li>
+    <li>Your data stays confidential and is deleted after delivery on request.</li>
+    <li>No promises about sales or rankings — just clean, correct data.</li>
+  </ul>
+
+  <div class="cta">
+    <h2>Want to see it on your own file first?</h2>
+    <p>Send me your row count and where the file will be imported (Shopify, WooCommerce, Amazon…), and I’ll confirm scope and price before we start. I can clean your first 20 rows as a free sample so you can judge the result.</p>
+    <!-- Replace the two links below with your real contact / marketplace profile before publishing. -->
+    <a class="btn" href="mailto:wakabamutsumi01140@gmail.com">Email me</a>
+  </div>
+
+  <footer>Sample data on this page is fictional. Prices in USD; larger files quoted before ordering — no surprises.</footer>
+</div>
+</body>
+</html>
